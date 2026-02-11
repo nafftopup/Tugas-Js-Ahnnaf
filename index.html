@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir Warung kOppi</title>
+</head>
+<body>
+    <script>
+        // tugas 1
+        let gelas = 5;
+        let totalbayar = 25000;
+        let diskon = 0.1;
+
+        if(gelas >= 5){
+            console.log(totalbayar - (totalbayar * diskon) + "karena dapat diskon 10%");
+        } else {
+            console.log(totalbayar + "Tidak dapat diskon");
+        } 
+        console.log("============");
+
+        // tugas 2
+
+        let nilaiujianteori = 75;
+        let nilaiujianpraktik = 80;
+        let nilaitotal = (nilaiujianteori * 0.6 + nilaiujianpraktik * 0.4);
+        
+        if(nilaitotal >= 85){
+            console.log(`Nilai Akhir : ${nilaitotal}. status : lulus dengan Pujian`);
+        }
+        else if  (nilaitotal >= 75){
+            console.log(`Nilai Total ${nilaitotal} = Lulus`);
+        } else if (nilaiujianteori < 60) {
+            console.log(`Nilai Akhir ${nilaitotal}. status: Tidak Lulus (nilai Teori tidak memenuhi syarat)`);
+        } else if (nilaiujianpraktik < 40){
+            console.log(`Nilai akhir ${nilaitotal} status: Tidak lulus (nilai praktik tidak memenuhi syarat)`);
+        } else {
+            console.log(`Nilai Akhir: ${nilaitotal}. Status: tidak Lulus`);
+        }
+        console.log("=======================================")
+
+        // tugas 3
+        let kendaraan =  "motor";
+        let durasi = 1.5 ;
+        let isMember = true;
+        let dicount = isMember ? 0.15 : 0;
+        let kartuhilang = false;
+        let jampertama,jamberikutnya,tarifmax;
+
+        // Tentukan tarif berdasarkan jenis kendaraan
+        if (kendaraan == "motor") {
+            jamPertama = 2000;
+            jamBerikutnya = 1000;
+            tarifMax = 10000;
+        } else if (kendaraan == "mobil") {
+            jamPertama = 5000;
+            jamBerikutnya = 2000;
+            tarifMax = 25000;
+        }
+
+        // Jika kartu hilang
+        if (kartuHilang) {
+            console.log("Denda kehilangan kartu: Rp 50000");
+            console.log("Diskon member tidak berlaku");
+            console.log("Total: Rp 50000");
+        } else {
+
+            // Pembulatan durasi ke atas
+            let durasiBulat = Math.ceil(durasi);
+
+            // Hitung tarif normal
+            if (durasiBulat === 1) {
+                total = jamPertama;
+            } else {
+                total = jamPertama + (durasiBulat - 1) * jamBerikutnya;
+            }
+
+            console.log("Tarif normal: Rp " + total);
+
+            // Cek tarif maksimal
+            if (total > tarifMax) {
+                total = tarifMax;
+                console.log("Tarif maksimal berlaku: Rp " + tarifMax);
+            }
+
+            // Diskon member
+            if (isMember) {
+                let potongan = total * discount;
+                total = total - potongan;
+                console.log("Diskon member 15%: Rp " + potongan);
+            }
+
+            console.log("Total: Rp " + total);
+        }
+       
+        
+
+        
+
+        
+    </script>
+</body>
+</html>
